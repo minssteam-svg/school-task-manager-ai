@@ -1,0 +1,43 @@
+# School Task Manager AI
+
+수행평가 공지와 일정을 체계적으로 관리하기 위한 고등학생용 학습 지원 앱 프로젝트입니다.
+Thunkable을 활용해 MVP를 제작하고, Python으로 우선순위 추천 알고리즘을 구현합니다.
+
+school-task-manager-ai/
+├── README.md
+├── docs/
+│   ├── project_plan.md
+│   ├── error_log.md
+│   └── app_screens.md
+├── python/
+│   └── priority_algorithm.py
+└── thunkable/
+    └── mvp_notes.md
+from datetime import datetime
+
+tasks = [
+    {"subject": "화학", "title": "분자 구조 분석", "due": "2026-04-18", "type": "탐구보고서형"},
+    {"subject": "국어", "title": "발표 수행평가", "due": "2026-04-20", "type": "발표형"},
+    {"subject": "수학", "title": "알고리즘 탐구 보고서", "due": "2026-04-15", "type": "탐구보고서형"},
+]
+
+today = datetime.today()
+
+def calculate_priority(task):
+    due_date = datetime.strptime(task["due"], "%Y-%m-%d")
+    days_left = (due_date - today).days
+
+    if days_left < 0:
+        score = 999
+    else:
+        score = days_left
+
+    return score
+
+sorted_tasks = sorted(tasks, key=calculate_priority)
+
+print("이번 주 가장 먼저 해야 할 수행평가:")
+for task in sorted_tasks:
+    due_date = datetime.strptime(task["due"], "%Y-%m-%d")
+    days_left = (due_date - today).days
+    print(f"{task['subject']} - {task['title']} / D-{days_left} / {task['type']}")
